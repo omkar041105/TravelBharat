@@ -1,0 +1,22 @@
+{
+  "name": "travelbharat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TravelBharat tourism discovery and roadside assistance platform",
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev --workspace @travelbharat/api\" \"npm run dev --workspace @travelbharat/web\"",
+    "dev:web": "npm run dev --workspace @travelbharat/web",
+    "dev:api": "npm run dev --workspace @travelbharat/api",
+    "test": "npm run test --workspace @travelbharat/api",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "check": "npm run lint && npm test && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
